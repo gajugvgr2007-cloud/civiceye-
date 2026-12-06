@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+*.db
+uploads/*
+!uploads/.gitkeep
+ml/weights/*.pt
+!ml/weights/.gitkeep
+node_modules/
+dist/
+.ipynb_checkpoints/

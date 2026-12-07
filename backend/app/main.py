@@ -4,14 +4,17 @@ import uuid
 from pathlib import Path
 from typing import List, Optional
 
+from dotenv import load_dotenv
 from fastapi import Depends, FastAPI, File, Form, Header, HTTPException, Query, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, selectinload
 
-from . import detector, models, schemas
-from .database import Base, engine, get_db
-from .geo import haversine_m, priority_from_score, severity_score
+load_dotenv(Path(__file__).resolve().parents[1] / ".env")
+
+from . import detector, models, schemas  # noqa: E402
+from .database import Base, engine, get_db  # noqa: E402
+from .geo import haversine_m, priority_from_score, severity_score  # noqa: E402
 
 CLUSTER_RADIUS_M = float(os.getenv("CLUSTER_RADIUS_M", "25"))
 ADMIN_KEY = os.getenv("ADMIN_KEY", "change-this-admin-key")
@@ -121,6 +124,7 @@ def create_report(
         hazard_type=issue.hazard_type, confidence=round(best.confidence, 3),
         report_count=issue.report_count, severity_score=issue.severity_score,
         priority=issue.priority, status=issue.status,
+        image_file=filename,
         message="Merged with an existing report nearby." if is_duplicate else "New issue created.",
     )
 
@@ -132,7 +136,7 @@ def list_issues(
     limit: int = Query(200, ge=1, le=1000),
     db: Session = Depends(get_db),
 ):
-    q = db.query(models.Issue)
+    q = db.query(models.Issue).options(selectinload(models.Issue.reports))
     if status:
         q = q.filter(models.Issue.status == status)
     if priority:

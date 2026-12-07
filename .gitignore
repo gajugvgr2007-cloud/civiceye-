@@ -8,6 +8,8 @@ uploads/*
 !uploads/.gitkeep
 ml/weights/*.pt
 !ml/weights/.gitkeep
+!ml/weights/best.pt
 node_modules/
 dist/
+dev-dist/
 .ipynb_checkpoints/

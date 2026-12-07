@@ -1,5 +1,5 @@
 from datetime import datetime
-from typing import List
+from typing import List, Optional
 
 from pydantic import BaseModel, ConfigDict
 
@@ -30,6 +30,7 @@ class IssueOut(BaseModel):
     severity_score: float
     priority: str
     status: str
+    latest_image: Optional[str] = None
     created_at: datetime
     updated_at: datetime
 
@@ -52,4 +53,5 @@ class ReportResult(BaseModel):
     severity_score: float
     priority: str
     status: str
+    image_file: str
     message: str

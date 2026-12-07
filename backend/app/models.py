@@ -1,4 +1,5 @@
 from datetime import datetime, timezone
+from typing import Optional
 
 from sqlalchemy import Column, DateTime, Float, ForeignKey, Integer, String
 from sqlalchemy.orm import relationship
@@ -29,6 +30,12 @@ class Issue(Base):
     updated_at = Column(DateTime(timezone=True), default=utcnow, onupdate=utcnow)
 
     reports = relationship("Report", back_populates="issue", cascade="all, delete-orphan")
+
+    @property
+    def latest_image(self) -> Optional[str]:
+        if not self.reports:
+            return None
+        return max(self.reports, key=lambda r: r.id or 0).image_file
 
 
 class Report(Base):

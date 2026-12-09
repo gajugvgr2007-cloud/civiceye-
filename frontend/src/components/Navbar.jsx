@@ -29,6 +29,7 @@ export default function Navbar() {
   }, [checkHealth]);
 
   const mode = health?.detector_mode ? health.detector_mode.toUpperCase() : null;
+  const isLiveAi = mode === "YOLO" || mode === "ONNX";
 
   const navLinkClass = ({ isActive }) =>
     `inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition-colors ${
@@ -60,7 +61,7 @@ export default function Navbar() {
                     ? "bg-slate-800 text-slate-300"
                     : offline
                     ? "bg-rose-500/20 text-rose-300 ring-1 ring-rose-400/40"
-                    : mode === "YOLO"
+                    : isLiveAi
                     ? "bg-emerald-500/20 text-emerald-300 ring-1 ring-emerald-400/40"
                     : "bg-amber-500/20 text-amber-300 ring-1 ring-amber-400/40"
                 }`}
@@ -79,7 +80,7 @@ export default function Navbar() {
                   <>
                     <span
                       className={`h-1.5 w-1.5 rounded-full ${
-                        mode === "YOLO" ? "bg-emerald-400" : "bg-amber-400"
+                        isLiveAi ? "bg-emerald-400" : "bg-amber-400"
                       }`}
                     />
                     <Activity className="h-3 w-3" />

@@ -447,6 +447,9 @@ export default function AdminDashboardPage() {
                     <p className="text-slate-600">
                       Reports: <strong>{issue.report_count}</strong> · {issue.status}
                     </p>
+                    <p className="font-mono text-[10px] text-slate-500">
+                      {issue.latitude.toFixed(6)}, {issue.longitude.toFixed(6)}
+                    </p>
                   </div>
                   <button
                     type="button"
@@ -587,7 +590,7 @@ export default function AdminDashboardPage() {
                     </td>
 
                     <td className="whitespace-nowrap px-4 py-3 font-mono text-[11px] text-slate-600">
-                      {issue.latitude.toFixed(5)}, {issue.longitude.toFixed(5)}
+                      {issue.latitude.toFixed(6)}, {issue.longitude.toFixed(6)}
                     </td>
 
                     <td className="whitespace-nowrap px-4 py-3 font-semibold text-slate-700">

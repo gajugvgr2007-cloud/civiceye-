@@ -63,8 +63,8 @@ export function getHealth() {
 export function submitReport({ image, latitude, longitude, description = "" }) {
   const formData = new FormData();
   formData.append("image", image);
-  formData.append("latitude", String(latitude));
-  formData.append("longitude", String(longitude));
+  formData.append("latitude", Number(latitude).toFixed(6));
+  formData.append("longitude", Number(longitude).toFixed(6));
   formData.append("description", description);
 
   return request("/report", {

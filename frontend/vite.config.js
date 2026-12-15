@@ -47,6 +47,8 @@ export default defineConfig({
         enabled: true,
       },
       workbox: {
+        clientsClaim: true,
+        skipWaiting: true,
         navigateFallback: "/index.html",
         globPatterns: ["**/*.{js,css,html,ico,png,svg,woff2}"],
       },

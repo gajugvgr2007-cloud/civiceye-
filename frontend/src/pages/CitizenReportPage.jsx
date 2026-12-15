@@ -18,11 +18,11 @@ export default function CitizenReportPage() {
     setCoords({ lat, lng });
   }, []);
 
-  const handleFileChange = (file) => {
+  const handleFileChange = useCallback((file) => {
     setImageFile(file);
     setWarning422("");
     setErrorMsg("");
-  };
+  }, []);
 
   const handleReset = () => {
     setImageFile(null);
@@ -82,7 +82,12 @@ export default function CitizenReportPage() {
         <VerificationReceipt result={receipt} onReset={handleReset} />
       ) : (
         <form onSubmit={handleSubmit} className="space-y-4">
-          <PhotoCaptureCard file={imageFile} onFileChange={handleFileChange} />
+          <PhotoCaptureCard
+            file={imageFile}
+            onFileChange={handleFileChange}
+            latitude={coords.lat}
+            longitude={coords.lng}
+          />
 
           <LocationCard
             latitude={coords.lat}

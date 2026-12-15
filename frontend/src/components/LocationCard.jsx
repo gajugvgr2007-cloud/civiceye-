@@ -53,16 +53,21 @@ export default function LocationCard({ latitude, longitude, onChange }) {
   const [gpsStatus, setGpsStatus] = useState("idle"); // idle | locating | locked | manual | error
   const [gpsMessage, setGpsMessage] = useState("");
   const [recenterTick, setRecenterTick] = useState(0);
-  const [latText, setLatText] = useState(() => String(latitude));
-  const [lngText, setLngText] = useState(() => String(longitude));
+  const [latText, setLatText] = useState(() => Number(latitude).toFixed(6));
+  const [lngText, setLngText] = useState(() => Number(longitude).toFixed(6));
+  const [editingAxis, setEditingAxis] = useState(null);
 
   useEffect(() => {
-    setLatText(String(latitude));
-  }, [latitude]);
+    if (editingAxis !== "lat") {
+      setLatText(Number(latitude).toFixed(6));
+    }
+  }, [latitude, editingAxis]);
 
   useEffect(() => {
-    setLngText(String(longitude));
-  }, [longitude]);
+    if (editingAxis !== "lng") {
+      setLngText(Number(longitude).toFixed(6));
+    }
+  }, [longitude, editingAxis]);
 
   const requestGps = useCallback(() => {
     if (!("geolocation" in navigator)) {
@@ -79,6 +84,8 @@ export default function LocationCard({ latitude, longitude, onChange }) {
         const lat = Number(pos.coords.latitude.toFixed(6));
         const lng = Number(pos.coords.longitude.toFixed(6));
         onChange(lat, lng);
+        setLatText(lat.toFixed(6));
+        setLngText(lng.toFixed(6));
         setAccuracy(Math.round(pos.coords.accuracy));
         setGpsStatus("locked");
         setGpsMessage("");
@@ -109,7 +116,11 @@ export default function LocationCard({ latitude, longitude, onChange }) {
 
   const handleManualPin = useCallback(
     (lat, lng) => {
-      onChange(Number(lat.toFixed(6)), Number(lng.toFixed(6)));
+      const nextLat = Number(lat.toFixed(6));
+      const nextLng = Number(lng.toFixed(6));
+      onChange(nextLat, nextLng);
+      setLatText(nextLat.toFixed(6));
+      setLngText(nextLng.toFixed(6));
       setAccuracy(null);
       setGpsStatus("manual");
       setGpsMessage("Pin adjusted manually on map.");
@@ -126,17 +137,26 @@ export default function LocationCard({ latitude, longitude, onChange }) {
     const parsed = parseFloat(rawValue);
     if (Number.isNaN(parsed)) return;
     if (axis === "lat" && parsed >= -90 && parsed <= 90) {
-      onChange(Number(parsed.toFixed(6)), longitude);
+      onChange(Number(parsed.toFixed(6)), Number(longitude.toFixed(6)));
       setAccuracy(null);
       setGpsStatus("manual");
       setGpsMessage("Coordinates updated manually.");
       setRecenterTick((t) => t + 1);
     } else if (axis === "lng" && parsed >= -180 && parsed <= 180) {
-      onChange(latitude, Number(parsed.toFixed(6)));
+      onChange(Number(latitude.toFixed(6)), Number(parsed.toFixed(6)));
       setAccuracy(null);
       setGpsStatus("manual");
       setGpsMessage("Coordinates updated manually.");
       setRecenterTick((t) => t + 1);
+    }
+  };
+
+  const handleBlur = (axis) => {
+    setEditingAxis(null);
+    if (axis === "lat") {
+      setLatText(Number(latitude).toFixed(6));
+    } else {
+      setLngText(Number(longitude).toFixed(6));
     }
   };
 
@@ -146,7 +166,7 @@ export default function LocationCard({ latitude, longitude, onChange }) {
         <div>
           <h2 className="text-base font-semibold text-slate-900">2. Hazard GPS Location</h2>
           <p className="text-xs text-slate-500">
-            Auto-detected via GPS, or click/drag the pin on the map
+            6-decimal precision via GPS, map pin, or manual entry
           </p>
         </div>
         <button
@@ -220,10 +240,12 @@ export default function LocationCard({ latitude, longitude, onChange }) {
           </span>
           <input
             type="number"
-            step="0.0001"
+            step="0.000001"
             min="-90"
             max="90"
             value={latText}
+            onFocus={() => setEditingAxis("lat")}
+            onBlur={() => handleBlur("lat")}
             onChange={(e) => handleCoordInput("lat", e.target.value)}
             aria-label="Latitude"
             className="mt-0.5 w-full bg-transparent font-mono font-semibold text-slate-800 focus:outline-none"
@@ -235,10 +257,12 @@ export default function LocationCard({ latitude, longitude, onChange }) {
           </span>
           <input
             type="number"
-            step="0.0001"
+            step="0.000001"
             min="-180"
             max="180"
             value={lngText}
+            onFocus={() => setEditingAxis("lng")}
+            onBlur={() => handleBlur("lng")}
             onChange={(e) => handleCoordInput("lng", e.target.value)}
             aria-label="Longitude"
             className="mt-0.5 w-full bg-transparent font-mono font-semibold text-slate-800 focus:outline-none"

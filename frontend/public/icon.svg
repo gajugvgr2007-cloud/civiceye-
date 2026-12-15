@@ -4,30 +4,44 @@
       <stop offset="0%" stop-color="#0f172a"/>
       <stop offset="100%" stop-color="#020617"/>
     </linearGradient>
-    <linearGradient id="bezel" x1="15%" y1="5%" x2="85%" y2="95%">
-      <stop offset="0%" stop-color="#e2e8f0"/>
-      <stop offset="35%" stop-color="#64748b"/>
-      <stop offset="70%" stop-color="#1e1b4b"/>
-      <stop offset="100%" stop-color="#94a3b8"/>
+    <linearGradient id="upperArc" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#6366f1"/>
+      <stop offset="50%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#818cf8"/>
     </linearGradient>
-    <linearGradient id="indigo" x1="20%" y1="0%" x2="80%" y2="100%">
-      <stop offset="0%" stop-color="#312e81"/>
-      <stop offset="55%" stop-color="#0f172a"/>
-      <stop offset="100%" stop-color="#1e1b4b"/>
+    <linearGradient id="lowerArc" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#4f46e5"/>
+      <stop offset="100%" stop-color="#22d3ee"/>
     </linearGradient>
-    <radialGradient id="core" cx="45%" cy="38%" r="60%">
+    <linearGradient id="housing" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#1e1b4b"/>
+      <stop offset="50%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#172554"/>
+    </linearGradient>
+    <radialGradient id="iris" cx="46%" cy="42%" r="58%">
       <stop offset="0%" stop-color="#f0f9ff"/>
-      <stop offset="35%" stop-color="#67e8f9"/>
-      <stop offset="72%" stop-color="#0ea5e9"/>
-      <stop offset="100%" stop-color="#0369a1"/>
+      <stop offset="32%" stop-color="#67e8f9"/>
+      <stop offset="68%" stop-color="#0ea5e9"/>
+      <stop offset="100%" stop-color="#1e3a8a"/>
     </radialGradient>
   </defs>
   <rect width="512" height="512" rx="112" fill="url(#bg)"/>
-  <circle cx="256" cy="264" r="190" fill="none" stroke="#38bdf8" stroke-opacity="0.22" stroke-width="6"/>
-  <circle cx="256" cy="74" r="20" fill="none" stroke="url(#bezel)" stroke-width="11"/>
-  <path d="M256 90 C324 106 388 186 388 284 C388 382 328 446 256 458 C184 446 124 382 124 284 C124 186 188 106 256 90 Z" fill="url(#bezel)" stroke="#cbd5e1" stroke-opacity="0.65" stroke-width="5"/>
-  <path d="M256 116 C310 132 362 198 362 284 C362 364 314 416 256 428 C198 416 150 364 150 284 C150 198 202 132 256 116 Z" fill="url(#indigo)" stroke="#475569" stroke-width="4"/>
-  <path d="M256 168 C298 190 328 232 328 282 C328 332 294 370 256 378 C218 370 184 332 184 282 C184 232 214 190 256 168 Z" fill="url(#core)" stroke="#bae6fd" stroke-width="5"/>
-  <polygon points="256,192 302,276 256,352 210,276" fill="#e0f2fe" fill-opacity="0.32" stroke="#f0f9ff" stroke-opacity="0.65" stroke-width="3"/>
-  <circle cx="240" cy="244" r="14" fill="#ffffff" fill-opacity="0.9"/>
+  <path d="M52 256 C142 134, 370 134, 460 256 C370 378, 142 378, 52 256 Z" fill="url(#housing)"/>
+  <path d="M46 256 C142 130, 370 130, 466 256" fill="none" stroke="url(#upperArc)" stroke-width="16" stroke-linecap="round"/>
+  <path d="M466 256 C370 382, 142 382, 46 256" fill="none" stroke="url(#lowerArc)" stroke-width="16" stroke-linecap="round"/>
+  <polygon points="28,256 54,242 54,270" fill="#38bdf8"/>
+  <polygon points="484,256 458,242 458,270" fill="#38bdf8"/>
+  <circle cx="256" cy="256" r="98" fill="#020617" fill-opacity="0.88" stroke="#475569" stroke-width="7"/>
+  <circle cx="256" cy="256" r="82" fill="none" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="5" stroke-dasharray="32 18"/>
+  <g stroke="#67e8f9" stroke-width="7" stroke-linecap="round" stroke-opacity="0.9">
+    <line x1="256" y1="146" x2="256" y2="174"/>
+    <line x1="256" y1="338" x2="256" y2="366"/>
+    <line x1="146" y1="256" x2="174" y2="256"/>
+    <line x1="338" y1="256" x2="366" y2="256"/>
+  </g>
+  <circle cx="256" cy="256" r="54" fill="url(#iris)" stroke="#bae6fd" stroke-width="5"/>
+  <circle cx="256" cy="256" r="28" fill="none" stroke="#e0f2fe" stroke-opacity="0.7" stroke-width="3"/>
+  <circle cx="256" cy="256" r="14" fill="#0f172a" fill-opacity="0.65"/>
+  <circle cx="240" cy="240" r="9" fill="#ffffff" fill-opacity="0.95"/>
 </svg>

@@ -68,30 +68,21 @@ export default function HomePage() {
       {/* Deep Navy Hero with Subtle Grid & Radial Glow */}
       <section className="relative overflow-hidden border-b border-slate-800/80">
         <div className="bg-civic-grid pointer-events-none absolute inset-0 opacity-60" />
-        <div className="pointer-events-none absolute left-1/2 top-12 h-80 w-80 -translate-x-1/2 rounded-full bg-cyan-500/15 blur-3xl sm:h-[420px] sm:w-[420px]" />
+        <div className="pointer-events-none absolute left-1/2 top-10 h-80 w-80 -translate-x-1/2 rounded-full bg-cyan-500/15 blur-3xl sm:h-[420px] sm:w-[420px]" />
 
-        <div className="relative mx-auto flex max-w-5xl flex-col items-center px-4 pb-12 pt-10 text-center sm:pb-16 sm:pt-14">
+        <div className="relative mx-auto flex max-w-5xl flex-col items-center px-4 pb-14 pt-12 text-center sm:pb-20 sm:pt-16">
           <CivicEyeBeaconLogo size="lg" />
 
-          <span className="mt-5 inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-slate-900/80 px-3.5 py-1 text-xs font-semibold tracking-wide text-cyan-300 backdrop-blur">
-            <span className="h-2 w-2 animate-pulse rounded-full bg-cyan-400" />
-            SDG 11 · Smart Urban Road Safety
-          </span>
-
-          <h1 className="mt-4 max-w-3xl text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
-            CivicEye – Geo-Tagged Urban Infrastructure Reporting System
+          <h1 className="mt-6 text-5xl font-extrabold tracking-tight sm:text-7xl">
+            <span className="animate-wordmark-civic">Civic</span>
+            <span className="animate-wordmark-eye">Eye</span>
           </h1>
 
-          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-base">
-            Empowering citizens and municipal engineers with AI-verified pothole detection,
-            6-decimal GPS Map Camera evidence, and automated 25 m duplicate clustering.
-          </p>
-
           {/* Primary CTAs */}
-          <div className="mt-7 flex w-full max-w-md flex-col gap-3 sm:max-w-none sm:flex-row sm:justify-center">
+          <div className="mt-10 flex w-full max-w-md flex-col gap-3.5 sm:max-w-none sm:flex-row sm:justify-center">
             <Link
               to="/report"
-              className="inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-cyan-500 to-sky-600 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-cyan-500/25 transition hover:from-cyan-400 hover:to-sky-500 active:scale-[0.99]"
+              className="inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-cyan-500 to-sky-600 px-7 py-3.5 text-sm font-bold text-white shadow-lg shadow-cyan-500/25 transition hover:from-cyan-400 hover:to-sky-500 active:scale-[0.99]"
             >
               <Camera className="h-4 w-4" />
               Report a Road Hazard
@@ -100,7 +91,7 @@ export default function HomePage() {
 
             <Link
               to="/admin"
-              className="inline-flex items-center justify-center gap-2 rounded-2xl border border-slate-700 bg-slate-900/90 px-6 py-3.5 text-sm font-bold text-slate-100 shadow-sm transition hover:border-slate-500 hover:bg-slate-800"
+              className="inline-flex items-center justify-center gap-2 rounded-2xl border border-slate-700 bg-slate-900/90 px-7 py-3.5 text-sm font-bold text-slate-100 shadow-sm transition hover:border-slate-500 hover:bg-slate-800"
             >
               <LayoutDashboard className="h-4 w-4 text-cyan-400" />
               Admin Priority Dashboard
@@ -108,7 +99,7 @@ export default function HomePage() {
           </div>
 
           {/* Live KPI Stats Strip */}
-          <div className="mt-10 grid w-full grid-cols-2 gap-3 text-left sm:grid-cols-4">
+          <div className="mt-12 grid w-full grid-cols-2 gap-3.5 text-left sm:mt-14 sm:grid-cols-4">
             <div className="rounded-2xl border border-slate-800 bg-slate-900/80 p-4 backdrop-blur">
               <div className="flex items-center justify-between text-xs font-medium text-slate-400">
                 <span>Active Issues</span>

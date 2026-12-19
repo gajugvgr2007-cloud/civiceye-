@@ -108,7 +108,13 @@ def create_report(
         nearest_d = 0.0
 
     # 3. Severity and priority
-    issue.severity_score = severity_score(issue.max_confidence, issue.max_area_ratio, issue.report_count)
+    new_score = severity_score(
+        issue.max_confidence,
+        issue.max_area_ratio,
+        issue.report_count,
+        best.depth_contrast,
+    )
+    issue.severity_score = max(issue.severity_score or 0.0, new_score) if is_duplicate else new_score
     issue.priority = priority_from_score(issue.severity_score)
     db.flush()  # gives the new issue its id
 
